@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import { documentoSchema, validaErroSchema } from "./documento.schema";
+import { documentoSchema, validaErroSchema, atualizarDocumentoSchema } from "./documento.schema";
 import {
     cirarDocumentoService,
     buscarDocumentoPorClienteService,
@@ -49,9 +49,15 @@ export function buscarDocumentoVencidoController(req: Request, res: Response) {
 }
 
 export function editarDocumentoController(req: Request, res: Response) {
-    const id = 1
-    const dados = []
-    const documento = atualizaDocumentoService(id, dados)
+    const id = Number(req.params.id)
+    if (!Number.isInteger(id) || id <= 0) {
+        return res.status(400).json({ erro: "O id deve ser um numero" })
+    }
+    const resultado = atualizarDocumentoSchema.safeParse(req.body)
+    if (!resultado.success) {
+        return res.status(400).json(validaErroSchema(resultado))
+    }
+    const documento = atualizaDocumentoService(id, resultado.data)
     return res.status(200).json(documento)
 }
 

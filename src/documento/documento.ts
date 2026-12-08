@@ -6,7 +6,9 @@ interface DocumentoInterface {
     documentoDataVencimento: string
     pago: boolean
 }
-
+interface AtualizaDocumentoInterface {
+    documentoDataVencimento: string
+}
 export class Documento implements DocumentoInterface {
     constructor(
         public documentoId: number,
@@ -30,9 +32,9 @@ export function buscarDocumento(): Documento[] {
 }
 
 export function buscarDocumentoId(id: number) {
-        const registros = [
+    const registros = [
         {
-            id: 1, codigo: 2,
+            id: 1, clienteId: 2,
             nome: 'Carlos Lima',
             valor: 5224,
             data: '12-07-2026',
@@ -100,9 +102,56 @@ export function buscarDocumentosVencidos(): Documento[] {
 
 }
 
-export function atualizarDocumento(id: number) {
-    const documento = buscarDocumentoId(id)
-    return 'atualizado!'
+export function atualizarDocumento(id: number, dadosDocumento: AtualizaDocumentoInterface): Documento | undefined {
+    const registros = [
+        {
+            documentoId: 1,
+            clienteId: 2,
+            documentoNomeSacado: 'Carlos Lima',
+            documentoValor: 5224,
+            documentoDataVencimento: '12-07-2026',
+            pago: true
+        },
+        {
+            documentoId: 2,
+            clienteId: 3,
+            documentoNomeSacado: 'João Silva',
+            documentoValor: 6841,
+            documentoDataVencimento: '15-07-2026',
+            pago: false
+        },
+        {
+            documentoId: 3,
+            clienteId: 4,
+            documentoNomeSacado: 'Maria Santos',
+            documentoValor: 7125,
+            documentoDataVencimento: '18-07-2026',
+            pago: true
+        },
+        {
+            documentoId: 4,
+            clienteId: 5,
+            documentoNomeSacado: 'Pedro Costa',
+            documentoValor: 8932,
+            documentoDataVencimento: '20-07-2026',
+            pago: true
+        },
+        {
+            documentoId: 5,
+            clienteId: 6,
+            documentoNomeSacado: 'Ana Oliveira',
+            documentoValor: 4567,
+            documentoDataVencimento: '25-07-2026',
+            pago: false
+        }
+    ];
+
+    let documento = registros.find(documento => documento.documentoId === id)
+    if (!documento) {
+        return undefined
+    }
+    documento.documentoDataVencimento = dadosDocumento.documentoDataVencimento
+    return documento
 }
 
 export function deletarDocumento(id: number): null | boolean {

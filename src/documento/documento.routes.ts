@@ -25,7 +25,7 @@ router.post('/documento', cirarDocumentoController)
 router.patch('/documento/:id', editarDocumentoController)
 //================================================================
 
-//DELET
+//DELETE
 router.delete('/documento/:id', deleterDocumentoController)
 //================================================================
 

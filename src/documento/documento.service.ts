@@ -1,3 +1,6 @@
+interface AtualizaDocumentoInterface {
+    documentoDataVencimento: string
+}
 import {
     cirarDocumento,
     buscarDocumento,
@@ -17,7 +20,7 @@ export function cirarDocumentoService(dadosDocumento: Documento): Documento[] {
     }
     return documento
 }
-export function buscarDocumentoIdService(id: number){
+export function buscarDocumentoIdService(id: number) {
     const documento = buscarDocumentoId(id)
     if (!documento) {
         throw new AppError('documento não encontrado', 404)
@@ -48,10 +51,10 @@ export function buscarDocumentoVencidoService(): Documento[] {
     return documento
 }
 
-export function atualizaDocumentoService(id: number, dadosDocumento: Documento): string {
-    const documento = atualizarDocumento(id)
+export function atualizaDocumentoService(id: number, dadosDocumento: AtualizaDocumentoInterface): Documento {
+    const documento = atualizarDocumento(id, dadosDocumento)
     if (!documento) {
-        throw new AppError('Cliente não encontrado', 404)
+        throw new AppError('Documento não encontrado', 404)
     }
     return documento
 }
