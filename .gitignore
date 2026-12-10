@@ -1,0 +1,22 @@
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Prisma local database
+prisma/dev.db
+prisma/*.db
+prisma/*.db-journal
+
+# Generated Prisma Client
+/generated/
+
+# Prisma skills
+/.agents/
+/.claude/
+/.windsurf/
+/skills-lock.json

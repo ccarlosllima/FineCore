@@ -1,0 +1,26 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Cliente {
+  id         Int         @id @default(autoincrement())
+  name       String
+  limit      Decimal
+  ativo      Boolean     @default(true)
+  documentos Documento[]
+}
+
+model Documento {
+  documentoId             Int      @id @default(autoincrement())
+  clientId                Int
+  Cliente                 Cliente  @relation(fields: [clientId], references: [id])
+  documentoNomeSacado     String
+  documentoValor          Decimal
+  documentoDataVencimento DateTime
+  pago                    Boolean  @default(false)
+}
